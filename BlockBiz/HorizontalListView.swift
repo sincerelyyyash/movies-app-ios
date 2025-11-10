@@ -9,8 +9,8 @@ import SwiftUI
 
 struct HorizontalListView: View {
     let header : String
-    var titles = [Constants.testTitleURL, Constants.testTitleURL2, Constants.testTitleURL3]
-    
+    var titles : [Title]
+    let onSelect: (Title) -> Void
     
     var body: some View {
         VStack(alignment: .leading) {
@@ -19,15 +19,19 @@ struct HorizontalListView: View {
             
             ScrollView(.horizontal){
                 LazyHStack {
-                    ForEach(titles, id:\.self) {title in
-                        AsyncImage(url: URL(string: title)){image in
+                    ForEach(titles,) {title in
+                        AsyncImage(url: URL(string: title.posterPath ?? "")){image in
                             image
                                 .resizable()
                                 .scaledToFit()
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                         } placeholder: {
                             ProgressView()
-                        }.frame(width: 120,height: 200)
+                        }
+                            .frame(width: 120,height: 200)
+                            .onTapGesture {
+                                onSelect(title)
+                            }
                     }
                 }
             }
@@ -38,5 +42,7 @@ struct HorizontalListView: View {
 }
 
 #Preview {
-    HorizontalListView(header: Constants.trendingMovieString)
+    HorizontalListView(header: Constants.trendingMovieString, titles: Title.previewTitles) { title in
+        
+    }
 }
